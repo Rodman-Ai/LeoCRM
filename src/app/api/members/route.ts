@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   if ("error" in r) return r.error;
   const body = (await req.json()) as Partial<Member>;
   if (!body.email) return bad("email required");
-  const member: Member = {
+  const member = {
     id: newId("m"),
     email: body.email,
     name: body.name ?? body.email.split("@")[0],
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     timezone: body.timezone ?? "UTC",
     active: "yes",
     createdAt: nowIso(),
-  };
+  } satisfies Member;
   await appendRow(
     r.ctx.clients,
     r.ctx.workspace.spreadsheetId,
